@@ -1,0 +1,41 @@
+using UnityEngine;
+
+public class EnemyFollow : MonoBehaviour
+{
+    [Header("Configurações do Inimigo")]
+    public Transform player;           // Arraste o jogador aqui no Inspector
+    public float speed = 3f;           // Velocidade de movimento
+    public float stopDistance = 2f;    // Distância para parar de seguir
+    public float rotationSpeed = 5f;   // Velocidade de rotação
+
+    [Header("Debug")]
+    public bool canFollow = true;      // Ativar/desativar perseguição
+
+    private void Update()
+    {
+        if (!canFollow || player == null) return;
+
+        // Calcula a distância até o jogador
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        // Se estiver muito longe, segue o jogador
+        if (distanceToPlayer > stopDistance)
+        {
+            // Calcula direção para o jogador
+            Vector3 direction = (player.position - transform.position).normalized;
+
+            // Move o inimigo
+            transform.position += direction * speed * Time.deltaTime;
+
+            // Rotaciona para olhar o jogador
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, rotationSpeed * Time.deltaTime);
+        }
+    }
+
+    // Método para ativar/desativar perseguição (opcional)
+    public void SetFollow(bool follow)
+    {
+        canFollow = follow;
+    }
+}

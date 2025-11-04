@@ -1,0 +1,28 @@
+# Define o padrão: auto-detectar texto e forçar LF no repositório.
+* text=auto eol=lf
+ 
+# --- Arquivos de Texto do Unity (YAML) ---
+# Força o Git a tratar esses arquivos como texto, com line endings LF.
+# Isso é VITAL para que os 'merges' de cenas e prefabs funcionem.
+*.meta text=auto eol=lf
+*.asset text=auto eol=lf
+*.unity text=auto eol=lf
+*.mat text=auto eol=lf
+*.prefab text=auto eol=lf
+*.inputactions text=auto eol=lf
+ 
+# --- Arquivos Binários ---
+# Diz ao Git para não mexer nestes arquivos.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.tga binary
+*.psd binary
+*.fbx binary
+*.obj binary
+*.dll binary
+*.exe binary
+*.mp3 binary
+*.wav binary
